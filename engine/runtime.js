@@ -420,7 +420,8 @@ window.layoutAt = (t) => {
   const lead = heads[0] || null;
   return { shot: shot.key, t: +t.toFixed(2), fails, warns, lead: lead ? { seed: lead.seed, h: +lead.h.toFixed(3) } : null };
 };
-window.renderAudioWav = async () => (PIECE.music === false ? null : renderScore(DURATION, PIECE.music || {}));
+// piece.json "music": false or "music": { "enabled": false, ... } -> no music bed (voice only)
+window.renderAudioWav = async () => { const m = PIECE.music; if (m === false || (m && typeof m === 'object' && m.enabled === false)) return null; return renderScore(DURATION, m || {}); };
 window.captionsSrt = () => srtFromVoice(VOICE);
 window.TIMELINE = { fps: FPS, frames: FRAMES, width: W, height: H, gpu: false, duration: DURATION, shots: SHOTS.map((s) => ({ key: s.key, t0: +s.t0.toFixed(3), t1: +s.t1.toFixed(3), hasScene: !!TOON.scenes[s.key] })), estimated: !!VOICE.estimated, chunks: CHUNKS.length };
 // text boxes for the check step: caption + callout rectangles at time t

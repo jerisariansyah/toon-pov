@@ -3,7 +3,7 @@
   "formats": ["9:16"],
   "fps": 30,
   "duration": 60,
-  "music": { "mood": "hopeful", "timeline": [[8, "sad"], [28, "story"], [42, "hopeful"]], "fadeIn": 1.0, "fadeOut": 1.6 },
+  "music": { "enabled": false, "mood": "hopeful", "timeline": [[8, "sad"], [28, "story"], [42, "hopeful"]], "fadeIn": 1.0, "fadeOut": 1.6 },
   "musicDb": -11,
   "captions": { "size": 0.046, "y": 0.63 }
 }

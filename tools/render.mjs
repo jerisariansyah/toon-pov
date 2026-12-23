@@ -2,7 +2,8 @@
 // toon-pov renderer: still frames, checks and the final export, all through headless Chromium (GPU when available).
 //   node tools/render.mjs still  <piece> <t1,t2,..> <out.png> [--format 9:16|16:9] [--scale 0.4]
 //   node tools/render.mjs check  <piece> [--format F]
-//   node tools/render.mjs export <piece> [out.mp4] [--format F] [--workers 3] [--keep-frames] [--png]
+//   node tools/render.mjs export <piece> [out.mp4] [--format F] [--workers 3] [--keep-frames] [--png] [--no-audio]
+//   audio: piece.json "music": false or "music": { "enabled": false, ... } renders the voice alone (no music bed)
 import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -145,11 +146,13 @@ if (cmd === 'still') {
   console.log(`frames written in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
   // audio: score from the page, voice over it (ducked), loudness to -14 LUFS
   const wav = path.join(RENDERS, 'audio.wav'), score = path.join(RENDERS, 'score.wav'), voice = path.join(PIECE_DIR, 'voice', 'voice.wav');
-  const sb64 = flag('no-audio') ? null : await first.evaluate(async () => await window.renderAudioWav());
+  const noMusic = flag('no-audio') || PIECE.music === false || (PIECE.music && typeof PIECE.music === 'object' && PIECE.music.enabled === false);
+  const sb64 = noMusic ? null : await first.evaluate(async () => await window.renderAudioWav());
   if (sb64) fs.writeFileSync(score, Buffer.from(sb64, 'base64'));
   const srt = await first.evaluate(() => window.captionsSrt());
   await E.done();
-  const dur = (N / meta.fps).toFixed(3), mus = PIECE.musicDb ?? -12;
+  const dur = (N / meta.fps).toFixed(3), mus = PIECE.musicDb ?? -12, hasVoice = fs.existsSync(voice);
+  console.log(`audio: ${sb64 ? (hasVoice ? 'voice + music' : 'music only') : (hasVoice ? 'voice only, no background music' : 'none')}`);
   let args;
   if (fs.existsSync(voice) && sb64) args = ['-i', score, '-i', voice, '-filter_complex', `[1:a]aresample=48000,aformat=channel_layouts=stereo,apad,asplit=2[v][k];[0:a]aresample=48000,aformat=channel_layouts=stereo,volume=${mus}dB[s];[s][k]sidechaincompress=threshold=0.03:ratio=4:attack=30:release=500[d];[d][v]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[o]`, '-map', '[o]'];
   else if (fs.existsSync(voice)) args = ['-i', voice, '-af', 'aresample=48000,aformat=channel_layouts=stereo,apad,loudnorm=I=-14:TP=-1.5:LRA=11'];
