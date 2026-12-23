@@ -1,0 +1,114 @@
+{
+ "lead": 0.55,
+ "tail": 1,
+ "lines": [
+  {
+   "id": "n1",
+   "text": "Setiap anak punya keunikan. Setiap anak berhak dihargai dan mendapatkan teman.",
+   "voice": "id-ID-ArdiNeural",
+   "rate": "-6%",
+   "pitch": "-4Hz",
+   "after": 2.22,
+   "file": "n1.mp3"
+  },
+  {
+   "id": "t1",
+   "text": "Kenapa penampilanmu begitu?",
+   "voice": "id-ID-GadisNeural",
+   "rate": "+4%",
+   "pitch": "+12Hz",
+   "after": 1.074,
+   "file": "t1.mp3"
+  },
+  {
+   "id": "t2",
+   "text": "Hahaha, aneh banget!",
+   "voice": "id-ID-ArdiNeural",
+   "rate": "+8%",
+   "pitch": "+32Hz",
+   "after": 0.449,
+   "file": "t2.mp3"
+  },
+  {
+   "id": "t1c",
+   "text": "Bajunya kotor, penuh tambalan lagi!",
+   "voice": "id-ID-GadisNeural",
+   "rate": "+4%",
+   "pitch": "+12Hz",
+   "after": 1.962,
+   "file": "t1c.mp3"
+  },
+  {
+   "id": "n2",
+   "text": "Sayangnya, masih ada anak yang menggunakan kata-kata untuk menyakiti hati temannya.",
+   "voice": "id-ID-ArdiNeural",
+   "rate": "-8%",
+   "pitch": "-4Hz",
+   "after": 0.549,
+   "file": "n2.mp3"
+  },
+  {
+   "id": "q0",
+   "text": "Kasihan... aku harus menolongnya.",
+   "voice": "id-ID-GadisNeural",
+   "rate": "+0%",
+   "pitch": "+30Hz",
+   "after": 1.856,
+   "file": "q0.mp3"
+  },
+  {
+   "id": "q1",
+   "text": "Hei, jangan mengejek! Kita semua berbeda. Tidak ada yang berhak merendahkan orang lain!",
+   "voice": "id-ID-GadisNeural",
+   "rate": "+8%",
+   "pitch": "+30Hz",
+   "after": 0.671,
+   "file": "q1.mp3"
+  },
+  {
+   "id": "q2",
+   "text": "Kamu tidak sendirian. Ayo, kita berteman!",
+   "voice": "id-ID-GadisNeural",
+   "rate": "+8%",
+   "pitch": "+30Hz",
+   "after": 1.26,
+   "file": "q2.mp3"
+  },
+  {
+   "id": "t3",
+   "text": "Maaf ya, kami tidak akan mengulanginya.",
+   "voice": "id-ID-GadisNeural",
+   "rate": "+2%",
+   "pitch": "+10Hz",
+   "after": 0.624,
+   "file": "t3.mp3"
+  },
+  {
+   "id": "b1",
+   "text": "Terima kasih, Queena.",
+   "voice": "id-ID-ArdiNeural",
+   "rate": "-4%",
+   "pitch": "+38Hz",
+   "after": 0.358,
+   "file": "b1.mp3"
+  },
+  {
+   "id": "q4",
+   "text": "Ayo, kita bermain bersama!",
+   "voice": "id-ID-GadisNeural",
+   "rate": "+4%",
+   "pitch": "+30Hz",
+   "after": 1.459,
+   "file": "q4.mp3"
+  },
+  {
+   "id": "q3",
+   "text": "Yuk, hentikan bullying! Jadilah teman yang baik, bukan orang yang menyakiti!",
+   "voice": "id-ID-GadisNeural",
+   "rate": "+4%",
+   "pitch": "+30Hz",
+   "after": 1,
+   "file": "q3.mp3"
+  }
+ ]
+}

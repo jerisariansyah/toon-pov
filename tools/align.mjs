@@ -19,7 +19,7 @@ for (const L of V.lines) {
   const W = L.words; total += W.length;
   const start = Math.max(0, L.t0 - 0.08), dur = L.t1 - L.t0 + 0.45, seg = path.join(TMP, `${L.id}.wav`), base = seg.replace(/\.wav$/, '');
   spawnSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(start), '-t', String(dur), '-i', VOICE, '-af', 'apad=pad_dur=0.5', '-ar', '16000', '-ac', '1', seg]);
-  const r = spawnSync(CLI, ['-m', MODEL, '-f', seg, '-ml', '1', '-sow', '-oj', '-of', base, '-np'], { maxBuffer: 1 << 26 });
+  const r = spawnSync(CLI, ['-m', MODEL, '-f', seg, '-l', 'id', '-ml', '1', '-sow', '-oj', '-of', base, '-np'], { maxBuffer: 1 << 26 });
   if (r.error || !fs.existsSync(base + '.json')) { console.error(`whisper failed on line ${L.id}: ${r.error ? r.error.message : r.stderr}`); process.exit(1); }
   const J = JSON.parse(fs.readFileSync(base + '.json', 'utf8'));
   const H = J.transcription.map((s) => ({ w: s.text.trim(), t0: start + s.offsets.from / 1000, t1: start + s.offsets.to / 1000 })).filter((h) => h.w && h.t0 <= L.t1 + 0.3);

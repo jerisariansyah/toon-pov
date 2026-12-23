@@ -692,10 +692,12 @@ function drawShoe(ctx, L, F, a, s) {
   else ink(ctx, [[a[0] - w * 1.05, y1 - 1.2 * hs], [a[0] + w * 0.85 + toe, y1 - 1.2 * hs]], 0.4, darken(col, 0.4), 0.6, false);
 }
 function drawSkirt(ctx, L, F) {
-  const B = F.B, O = L.outfit, hs = B.hs, hem = lerp(-9 * hs, -38 * hs, Math.max(F.sit, F.crouch)), w0 = B.ww + 1 * hs, w1 = B.hw + 11 * hs * (1 - 0.3 * F.sit);
+  const B = F.B, O = L.outfit, hs = B.hs, hem = lerp((O.skirtHem ?? -9) * hs, -38 * hs, Math.max(F.sit, F.crouch)), w0 = B.ww + 1 * hs, w1 = B.hw + 11 * hs * (1 - 0.3 * F.sit);
   const sk = curve([[-w0, B.waistY], [w0, B.waistY], [w1 * 0.9, lerp(B.waistY, hem, 0.6)], [w1, hem], [0, hem + 1.5 * hs], [-w1, hem], [-w1 * 0.9, lerp(B.waistY, hem, 0.6)]], true, 0.5);
   paint(ctx, sk, { fill: O.skirt, ink: INK, shade: 0.35, soft: 0 });
-  for (const x of [-0.5, 0.15, 0.6]) ink(ctx, [[x * w0, B.waistY + 8 * hs], [x * w1 * 1.1, hem - 2 * hs]], 0.35, darken(O.skirt, 0.3), 0.5);
+  const pleats = O.pleats ? [-0.82, -0.6, -0.34, -0.08, 0.18, 0.44, 0.68, 0.88] : [-0.5, 0.15, 0.6];
+  for (const x of pleats) ink(ctx, [[x * w0, B.waistY + 7 * hs], [x * w1 * 1.08, hem - 2 * hs]], 0.35, darken(O.skirt, 0.32), 0.55);
+  if (O.pleats) ink(ctx, [[-w1 * 0.96, hem - 1.5 * hs], [0, hem], [w1 * 0.96, hem - 1.5 * hs]], 0.45, darken(O.skirt, 0.4), 0.7);
 }
 function drawTorso(ctx, L, F, torso, TX, skin) {
   const B = F.B, O = L.outfit, hs = B.hs, sn = Math.sin(F.phi);
